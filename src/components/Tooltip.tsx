@@ -1,6 +1,6 @@
 import type { CSSProperties, ReactNode } from 'react'
 import { createPortal } from 'react-dom'
-import * as styles from './TooltipPosition.module.css'
+import * as styles from './Tooltip.module.css'
 
 type TooltipProps = {
   anchorName: string
