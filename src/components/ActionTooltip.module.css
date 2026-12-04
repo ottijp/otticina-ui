@@ -1,0 +1,7 @@
+.anchor {
+  position: fixed;
+  top: var(--anchor-y);
+  left: var(--anchor-x);
+  anchor-name: --action-tooltip-anchor;
+  pointer-events: none;
+}

@@ -10,3 +10,4 @@ export { Dialog, DialogActions, DialogActionsButton } from './components/Dialog.
 export type { DialogProps } from './components/Dialog.js'
 export { HelpTooltip } from './components/HelpTooltip.js'
 export type { HelpTooltipProps } from './components/HelpTooltip.js'
+export { ActionTooltip } from './components/ActionTooltip.js'
