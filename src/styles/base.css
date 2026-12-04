@@ -1,0 +1,8 @@
+@import './reset.css';
+
+html,
+body {
+  font-family: var(--font-sans);
+  line-height: 1.5;
+  color: var(--color-text);
+}

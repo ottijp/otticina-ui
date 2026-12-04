@@ -1,0 +1,33 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="はじめに" />
+
+# Otticina UI
+
+OtticinaのWebアプリケーション向けのReactコンポーネントとスタイルである．左のメニューから部品やトークンを選び，Controlsでpropsを変更して確認できる．
+
+## インストール
+
+```sh
+npm install 'github:ottijp/otticina-ui#semver:~X.Y.Z'
+npm install lucide-react
+```
+
+## 使い方
+
+```tsx
+import { Button } from '@otticina/ui'
+import '@otticina/ui/tokens.css'
+import '@otticina/ui/base.css'
+import '@otticina/ui/components.css'
+
+function Example() {
+  return (
+    <form>
+      <Button type="submit" variant="primary">
+        保存
+      </Button>
+    </form>
+  )
+}
+```
