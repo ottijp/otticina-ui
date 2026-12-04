@@ -11,7 +11,7 @@ const meta = {
     docs: {
       description: {
         component:
-          '表示中にマウントし，onCloseでアンマウントするダイアログである．Escapeまたは閉じるボタンで閉じる．closeOnBackdropを指定すると背景クリックでも閉じる．',
+          '表示中にマウントし，onCloseでアンマウントするダイアログである．Escapeまたは閉じるボタンで閉じる．closeOnBackdropを指定すると背景クリックでも閉じる．無効時は背景クリックに反応してダイアログが拡大して背景クリックで閉じられないことをフィードバックする．',
       },
     },
   },

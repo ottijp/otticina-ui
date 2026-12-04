@@ -29,6 +29,7 @@ export function Modal({
   onAnimationEnd,
 }: ModalProps) {
   const dialogRef = useRef<HTMLDialogElement>(null)
+  const feedbackAnimation = useRef<Animation | null>(null)
   const pointerStartedOnBackdrop = useRef(false)
 
   useLayoutEffect(() => {
@@ -36,7 +37,10 @@ export function Modal({
     if (!dialog) return
     dialog.showModal()
     initialFocusRef?.current?.focus()
-    return () => dialog.close()
+    return () => {
+      feedbackAnimation.current?.cancel()
+      dialog.close()
+    }
   }, [initialFocusRef])
 
   const isBackdrop = (event: MouseEvent<HTMLDialogElement> | PointerEvent<HTMLDialogElement>) => {
@@ -63,8 +67,18 @@ export function Modal({
         pointerStartedOnBackdrop.current = isBackdrop(event)
       }}
       onClick={(event) => {
-        if (closeOnBackdrop && pointerStartedOnBackdrop.current && isBackdrop(event)) onClose()
+        const clickedBackdrop = pointerStartedOnBackdrop.current && isBackdrop(event)
         pointerStartedOnBackdrop.current = false
+        if (!clickedBackdrop) return
+        if (closeOnBackdrop) {
+          onClose()
+        } else if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          feedbackAnimation.current?.cancel()
+          feedbackAnimation.current = event.currentTarget.animate(
+            [{ transform: 'scale(1)' }, { transform: 'scale(1.025)' }, { transform: 'scale(1)' }],
+            { duration: 180, easing: 'ease-out' },
+          )
+        }
       }}
     >
       {children}
