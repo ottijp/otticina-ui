@@ -1,0 +1,50 @@
+@value compact from '../styles/breakpoints.css';
+
+.dialog {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  width: min(30rem, calc(100vw - var(--space-2xl)));
+  padding: var(--space-xl);
+  color: var(--color-text);
+  border: var(--border-width-thin) solid var(--color-line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--elevation-1);
+}
+
+.wide {
+  width: min(34rem, calc(100vw - var(--space-2xl)));
+}
+
+.narrow {
+  width: min(28rem, calc(100vw - var(--space-2xl)));
+}
+
+.heading {
+  display: flex;
+  gap: var(--space-md);
+  align-items: center;
+  justify-content: space-between;
+}
+
+.actions {
+  display: flex;
+  gap: var(--space-md);
+  justify-content: end;
+  margin-block-start: var(--space-md);
+}
+
+@media (max-width: compact) {
+  .dialog {
+    width: min(30rem, calc(100vw - var(--space-lg)));
+    padding: var(--space-lg);
+  }
+
+  .wide {
+    width: min(34rem, calc(100vw - var(--space-lg)));
+  }
+
+  .narrow {
+    width: min(28rem, calc(100vw - var(--space-lg)));
+  }
+}

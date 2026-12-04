@@ -1,0 +1,8 @@
+.modal {
+  margin: auto;
+  background: var(--color-base);
+}
+
+.modal::backdrop {
+  background: var(--color-overlay);
+}

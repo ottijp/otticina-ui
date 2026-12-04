@@ -6,3 +6,5 @@ export type {
   ButtonVariant,
   IconButtonProps,
 } from './components/Button.js'
+export { Dialog, DialogActions, DialogActionsButton } from './components/Dialog.js'
+export type { DialogProps } from './components/Dialog.js'
