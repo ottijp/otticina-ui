@@ -1,0 +1,69 @@
+.root {
+  position: relative;
+  display: inline-block;
+}
+
+.fullWidth {
+  width: 100%;
+}
+
+.input {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  padding: var(--space-xs);
+  color: var(--color-text);
+  background: var(--color-base);
+  border: var(--border-width-thin) solid var(--color-line);
+  border-radius: var(--radius-sm);
+}
+
+.input:disabled {
+  color: var(--color-text-shift);
+  cursor: not-allowed;
+  background: var(--color-base-shift-subtle);
+}
+
+.input::placeholder {
+  color: transparent;
+}
+
+.input:focus::placeholder {
+  color: var(--color-text-shift);
+}
+
+.input:focus-visible {
+  outline: var(--border-width-normal) solid var(--color-accent-shift-strong);
+  outline-offset: 2px;
+}
+
+.root .label {
+  position: absolute;
+  top: 50%;
+  left: var(--space-xs);
+  max-width: calc(100% - 2 * var(--space-sm));
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--color-text-shift);
+  white-space: nowrap;
+  border-radius: var(--radius-sm);
+  transform: translateY(-50%);
+  transition:
+    top var(--transition-fast),
+    font-size var(--transition-fast);
+}
+
+.input:focus + .label,
+.input:not(:placeholder-shown) + .label {
+  top: 0;
+  padding-inline: var(--space-2xs);
+  font-size: var(--text-xs);
+  background: var(--color-base);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root .label {
+    transition: none;
+  }
+}
