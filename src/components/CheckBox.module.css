@@ -10,6 +10,7 @@
 }
 
 .input {
+  position: relative;
   box-sizing: border-box;
   width: var(--text-md);
   height: var(--text-md);
