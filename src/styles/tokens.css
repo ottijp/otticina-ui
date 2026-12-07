@@ -49,6 +49,7 @@
   --border-width-thin: 1px;
   --border-width-normal: 2px;
   --border-width-thick: 3px;
+  --radius-xs: calc(var(--radius-md) * 0.25);
   --radius-sm: calc(var(--radius-md) * 0.5);
   --radius-md: 0.75rem;
   --radius-lg: calc(var(--radius-md) * 1.5);

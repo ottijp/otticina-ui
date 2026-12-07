@@ -1,0 +1,90 @@
+.root {
+  display: inline-flex;
+  gap: var(--space-xs);
+  align-items: center;
+  cursor: pointer;
+}
+
+.root:has(.input:disabled) {
+  cursor: not-allowed;
+}
+
+.input {
+  box-sizing: border-box;
+  width: var(--text-md);
+  height: var(--text-md);
+  padding: 0;
+  margin: 0;
+  appearance: none;
+  cursor: pointer;
+
+  /** for focus-visible */
+  border-radius: var(--radius-xs);
+}
+
+.input[type='checkbox']::before {
+  position: absolute;
+  display: block;
+  width: var(--text-md);
+  height: var(--text-md);
+  content: '';
+  background: var(--color-base);
+  border: var(--border-width-thin) solid var(--color-text);
+  border-radius: var(--radius-xs);
+}
+.input[type='checkbox']:checked::before,
+.input:indeterminate::before {
+  background-color: var(--color-accent);
+}
+
+.input[type='checkbox']:checked::after {
+  position: relative;
+  top: calc(var(--text-md) / 4);
+  left: calc(var(--text-md) / 3);
+  display: block;
+  width: calc(var(--text-md) / 3);
+  height: calc(var(--text-md) / 2);
+  content: '';
+  border-right: var(--border-width-normal) solid var(--color-base);
+  border-bottom: var(--border-width-normal) solid var(--color-base);
+  transform: rotate(45deg);
+}
+
+.input:disabled,
+.input:disabled + .label {
+  color: var(--color-text-shift);
+  cursor: not-allowed;
+}
+
+.input[type='checkbox']:disabled::before {
+  border-color: var(--color-text-shift);
+}
+
+.input[type='checkbox']:checked:disabled::before,
+.input:indeterminate:disabled::before {
+  background-color: var(--color-accent-shift);
+}
+
+.input:indeterminate {
+  appearance: none;
+}
+.input:indeterminate::after {
+  position: relative;
+  top: calc(var(--border-width-normal) / 2);
+  left: calc(var(--text-md) / 4);
+  display: block;
+  width: calc(var(--text-md) / 2);
+  height: calc(var(--text-md) / 2);
+  content: '';
+  border-bottom: var(--border-width-normal) solid var(--color-base);
+  transform: none;
+}
+
+.input:focus-visible {
+  outline: var(--border-width-normal) solid var(--color-accent-shift-strong);
+  outline-offset: 2px;
+}
+
+.label {
+  cursor: pointer;
+}
